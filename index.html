@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="俄罗斯方块游戏">
+      <section class="game-shell">
+        <header class="topbar">
+          <div class="brand">
+            <span class="eyebrow">GLASS MODE</span>
+            <h1>俄罗斯方块</h1>
+            <p id="statusText">准备开始</p>
+          </div>
+          <button id="pauseButton" class="icon-button" type="button" aria-label="暂停" title="暂停">
+            <span aria-hidden="true">Ⅱ</span>
+          </button>
+        </header>
+
+        <div class="play-area">
+          <section class="board-frame" aria-label="游戏棋盘">
+            <canvas id="board" width="300" height="600" aria-label="游戏棋盘"></canvas>
+          </section>
+
+          <aside class="panel" aria-label="游戏信息">
+            <section class="preview-wrap">
+              <div>
+                <span class="panel-label">下一个</span>
+                <strong>预览</strong>
+              </div>
+              <canvas id="nextPiece" width="112" height="112" aria-label="下一个方块"></canvas>
+            </section>
+
+            <dl class="stats">
+              <div>
+                <dt>分数</dt>
+                <dd id="score">0</dd>
+              </div>
+              <div>
+                <dt>行数</dt>
+                <dd id="lines">0</dd>
+              </div>
+              <div>
+                <dt>等级</dt>
+                <dd id="level">1</dd>
+              </div>
+            </dl>
+
+            <div class="actions">
+              <button id="startButton" type="button">开始</button>
+              <button id="restartButton" class="secondary" type="button">重开</button>
+            </div>
+
+            <div class="keys" aria-label="键盘操作说明">
+              <span><kbd>←</kbd><kbd>→</kbd>移动</span>
+              <span><kbd>↑</kbd>旋转</span>
+              <span><kbd>Space</kbd>硬降</span>
+              <span><kbd>P</kbd>暂停</span>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="touch-controls" aria-label="触屏控制">
+          <button data-control="left" type="button" aria-label="左移">←</button>
+          <button data-control="rotate" type="button" aria-label="旋转">↻</button>
+          <button data-control="right" type="button" aria-label="右移">→</button>
+          <button data-control="down" type="button" aria-label="下落">↓</button>
+          <button data-control="drop" type="button" aria-label="硬降">⤓</button>
+        </nav>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
